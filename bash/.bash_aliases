@@ -1,19 +1,48 @@
-alias l='ls -lFh' # todo dodaj podpisy do tych aliasów co robią, szczególnie ls itp, ujednolić bash z zsh
-alias ll='ls -AlFh'
-alias update='sudo apt update && sudo apt full-upgrade -y'
-alias gui='sudo systemctl isolate graphical.target' # for set to boot gui as default: 'sudo systemctl set-default graphical.target'
-alias cli='sudo systemctl isolate multi-user.target'
-alias unlock='loginctl unlock-session 1' # for bugged KDE plasma
+if [[ command -v apt >/dev/null 2>&1 ]]; then
+    alias update='sudo apt update && sudo apt full-upgrade -y' # debian
+elif
+    # fedora
+elif
+    # arch
+elif
+    # gentoo
+fi
+
 alias rd='rmdir'
 alias md='mkdir -p'
-alias py='python'
-alias clip='clipcopy' #TODO probably do not work in bash, move this aliases to .zshrc or .bashrc and remove this file
-#todo ogarnij notatki w konsoli (keenote, dnote???)
-# zbacz impolementację take przez 'which take' w zsh/ohmyzsh, sprawdz jak dziala czyste zsh i co dodaje i inne powłoki oraz w czym są napisane
-# jak działa ripgrep, fzf, narzędzia pythonowe (na koniec)
-# narzędzia find, grep, ls, reszta!
-# dokończ konfigurację zsh/ohmyzsh w .zshrc i wywal śmieci i komentarze z pliku tamtego
-# 
+
+mkcd () {
+        mkdir -p $@ && cd ${@:$#}
+}
+
+takedir () {
+        mkdir -p $@ && cd ${@:$#}
+}
+
+takegit () {
+        git clone "$1"
+        cd "$(basename ${1%%.git})"
+}
+
+takeurl () {
+        local data thedir
+        data="$(mktemp)"
+        curl -L "$1" > "$data"
+        tar xf "$data"
+        thedir="$(tar tf "$data" | head -n 1)"
+        rm "$data"
+        cd "$thedir"
+}
+
+takezip () {
+        local data thedir
+        data="$(mktemp)"
+        curl -L "$1" > "$data"
+        unzip "$data" -d "./"
+        thedir="$(unzip -l "$data" | awk 'NR==4 {print $4}' | sed 's/\/.*//')"
+        rm "$data"
+        cd "$thedir"
+}
 
 take () {
     if [[ $1 =~ ^(https?|ftp).*\.(tar\.(gz|bz2|xz)|tgz)$ ]]; then
@@ -28,18 +57,6 @@ take () {
             takedir "$@"
     fi
 }
-
-mkcd () {
-        mkdir -p $@ && cd ${@:$#}
-}
-
-if command -v minikube >/dev/null 2>&1; then # look for oh-my-zsh plugins for aliases for minikube etc.
-    alias kubectl='minikube kubectl --'
-fi
-
-if command -v tmux >/dev/null 2>&1; then # look for oh-my-zsh plugins for aliases for tmux
-    alias t='tmux attach -t 0 || tmux new -s 0'
-fi
 
 readln() {
     grep "$1" | head -n 1

@@ -34,6 +34,10 @@ backup_file() {
 
 cd "$(dirname "$0")/.." # change directory to dotfiles
 
+printf "\033[35m -------------------- aliases -------------------- \033[0m\n"
+backup_file "$HOME/.aliases"
+stow -v -t "$HOME" aliases
+
 printf "\033[35m -------------------- git -------------------- \033[0m\n"
 backup_file "$HOME/.gitconfig"
 stow -v -t "$HOME" git
@@ -70,17 +74,21 @@ fi
 printf "\033[35m -------------------- install oh-my-zsh -------------------- \033[0m\n"
 if [[ -d ~/.oh-my-zsh ]]; then
     echo ".oh-my-zsh exists, stow'ing custom plugins nad themes"
+
     backup_file "$HOME/.oh-my-zsh/custom/themes/darkblood-venv.zsh-theme"
     stow -v -t "$HOME/.oh-my-zsh/custom/themes" oh-my-zsh
-    if [[ ! -e "${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/fzf-tab" ]]; then
-        git clone https://github.com/Aloxaf/fzf-tab ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/fzf-tab
+
+    if [[ ! -d "$HOME/.oh-my-zsh/custom/plugins/fzf-tab" ]]; then
+        git clone "https://github.com/Aloxaf/fzf-tab" "$HOME/.oh-my-zsh/custom/plugins/fzf-tab"
     fi
 else
     echo "installing oh-my-zsh"
 	sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+    
     backup_file "$HOME/.oh-my-zsh/custom/themes/darkblood-venv.zsh-theme"
     stow -v -t "$HOME/.oh-my-zsh/custom/themes" oh-my-zsh
-    git clone https://github.com/Aloxaf/fzf-tab ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/fzf-tab
+
+    git clone "https://github.com/Aloxaf/fzf-tab" "$HOME/.oh-my-zsh/custom/plugins/fzf-tab"
 fi
 
 

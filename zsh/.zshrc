@@ -72,7 +72,7 @@ plugins=(
   git # aliases for version control system git
   fzf # alisase for fuzzy find tool fzf
   fzf-tab # all tab completitions done by fzf
-  copyfile # integrate with omz built-in clipcopy for files
+  # copyfile # integrate with omz built-in clipcopy for files
   aliases # 'als' will display grouped aliases, with <keyword> will filter aliases
   timer # adds function to display commands execution time in prompt
 
@@ -97,3 +97,12 @@ source $ZSH/oh-my-zsh.sh
 # fi
 
 export VIRTUAL_ENV_DISABLE_PROMPT="1" # for python venv to do not modify prompt
+
+# source aliases
+if [[ -d "$HOME"/.aliases ]]; then
+  for f in "$HOME"/.aliases/*.sh; do
+    source "$f"
+  done
+fi
+
+# alias clip='clipcopy'
