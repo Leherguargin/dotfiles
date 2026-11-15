@@ -97,12 +97,11 @@ fi
 # ~/.bash_aliases, instead of adding them here directly.
 # See /usr/share/doc/bash-doc/examples in the bash-doc package.
 
-if [ -f ~/aliasses.global_aliases.sh ]; then
-    source ~/aliasses.global_aliases.sh
-fi
-
-if [ -f ~/aliases/git_aliases.sh ]; then
-    source ~/aliases/.git_aliases.sh
+# source aliases
+if [[ -d "$HOME"/.aliases ]]; then
+  for f in "$HOME"/.aliases/*.sh; do
+    source "$f"
+  done
 fi
 
 if [ -f ~/.bash_aliases ]; then
