@@ -1,0 +1,85 @@
+alias tree='tree -l'
+alias c='clear'
+alias bat='batcat' # debian only?
+
+# alias clip='clipcopy'
+
+
+alias l='ls -lFh' # list only undotted files, size of files with prefix for humans, additional info after name for type of file
+alias ll='ls -AlFh' # same, but with dotted files without . and ..
+
+# omz aliases:
+# alias l='ls -lah' # list all files (. .. .*), size of files with prefix for humans
+# alias la='ls -lAh' # list almoust-all files (.*), size of files with prefix for humans
+# alias ll='ls -lh' # list only undotted files, size of files with prefix for humans
+# alias ls='ls --color=tty' # colored output of ls
+# alias lsa='ls -lah' # same as 'l'
+
+alias egrep='grep -E' # extended regular expressions (+?| work without backslash)
+alias fgrep='grep -F' # fixed strings (no regex, exact string matching)
+alias grep='grep --color=auto --exclude-dir={.bzr,CVS,.git,.hg,.svn,.idea,.tox,.venv,venv}' # colored grep with excluded dirs
+
+alias gui='sudo systemctl isolate graphical.target' # for set to boot gui as default: 'sudo systemctl set-default graphical.target'
+alias cli='sudo systemctl isolate multi-user.target'
+alias unlock='loginctl unlock-session 1' # for bugged KDE plasma
+
+
+if command -v apt >/dev/null 2>&1; then
+    alias update='sudo apt update && sudo apt full-upgrade -y'
+elif command -v dnf >/dev/null 2>&1; then
+    alias update='sudo dnf update'
+else
+    echo "cannot find any known package manager!"
+    exit 1
+fi
+
+# MUST BE HERE FOR GLOBAL SDKMAN TO WORK
+if [[ -f /etc/profile.d/sdkman.sh ]]; then
+	source /etc/profile.d/sdkman.sh
+else
+    if [[ -e "$HOME/.sdkman" ]]; then
+        export SDKMAN_DIR="$HOME/.sdkman"
+        [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+    fi
+fi
+
+# MUST BE HERE FOR GLOBAL PYENV TO WORK
+if [[ -f /etc/profile.d/pyenv.sh ]]; then
+    source /etc/profile.d/pyenv.sh
+    pyenv() {
+        if [[ "$1" == "install" ]]; then
+            local free_tmp_mb
+            free_tmp_mb=$(df -Pm /tmp 2>/dev/null | awk 'NR==2 {print $4}')
+            local limit=3000
+
+            if [[ -z "$free_tmp_mb" || "$free_tmp_mb" -lt "$limit" ]]; then
+                local new_temp="${XDG_CACHE_HOME:-$HOME/.cache}/pyenv-tmp"
+                echo "[pyenv-wrapper] Free space in /tmp is ${free_tmp_mb:-0} MB (limit: ${limit} MB). Redirecting to $new_temp"
+                mkdir -p "$new_temp"
+                TMPDIR="$new_temp" command pyenv "$@"
+                local return_code=$?
+                rmdir "$new_temp" 2>/dev/null
+                return "$return_code"
+            fi
+        fi
+
+        command pyenv "$@"
+    }
+fi
+
+# MUST BE HERE FOR GLOBAL NVIM TO WORD
+# if command -v nvim >/dev/null 2>&1; then
+#     alias nvim='nvim'
+
+#     if [[ -e ~/.config/nvim-astronvim ]]; then
+#         alias astro='NVIM_APPNAME=nvim-astro nvim'
+#     fi
+
+#     if [[ -e ~/.config/nvim-lazyvim ]]; then
+#         alias lv='NVIM_APPNAME=nvim-lazyvim nvim'
+#     fi
+
+#     if [[ -e ~/.config/nvim-nvchad ]]; then
+#         alias nc='NVIM_APPNAME=nvim-nvchad nvim'
+#     fi
+# fi
