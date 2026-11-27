@@ -26,6 +26,7 @@ alias unlock='loginctl unlock-session 1' # for bugged KDE plasma
 
 if command -v apt >/dev/null 2>&1; then
     alias update='sudo apt update && sudo apt full-upgrade -y'
+    alias fd='fdfind'
 elif command -v dnf >/dev/null 2>&1; then
     alias update='sudo dnf update'
 else

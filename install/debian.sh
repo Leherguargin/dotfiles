@@ -120,22 +120,6 @@ fi
 # 	pyenv install $python_version
 # 	pyenv global $python_version
 # fi
-
-
-# printf "\033[35m -------------------- install nvim globally -------------------- \033[0m\n"
-# if command -v nvim >/dev/null 2>&1; then
-# 	echo "nvim is installed"
-# else
-#     echo "installing nvim in /opt/nvim-linux-x86_64"
-# 	cd ~
-# 	curl -LO https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz # x86 doesnt work for arm
-# 	sudo rm -rf /opt/nvim-linux-x86_64 # remove or backup?
-#     sudo mkdir -p /opt/nvim-linux-x86_64 
-#     sudo chmod a+rX /opt/nvim-linux-x86_64
-# 	sudo tar -C /opt -xzf nvim-linux-x86_64.tar.gz
-# 	sudo ln -sf /opt/nvim-linux-x86_64/bin/nvim /usr/local/bin
-# 	sudo rm -rf nvim-linux-x86_64.tar.gz
-# fi
 	
 
 printf "\033[35m -------------------- autoremove -------------------- \033[0m\n"
