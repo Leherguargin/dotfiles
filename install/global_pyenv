@@ -8,7 +8,7 @@ if ! command -v pyenv >/dev/null 2>&1; then
 fi
 
 if [[ "$EUID" -ne 0 ]]; then
-    echo "run this script with sudo: \`sudo ./global_pyenv.sh\`!"
+    echo "run this script with sudo: sudo ./${0}" >&2
     exit 1
 fi
 
@@ -24,7 +24,7 @@ elif command -v dnf >/dev/null 2>&1; then
     sqlite-devel openssl-devel tk-devel libffi-devel xz-devel libuuid-devel gdbm-devel \
     ncurses-devel git curl wget
 else
-    echo "cannot find any known package manager!"
+    echo "cannot find any known package manager!" >&2
     exit 1
 fi
 

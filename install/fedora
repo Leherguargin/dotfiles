@@ -9,7 +9,7 @@ sudo dnf clean all
 
 printf "\033[35m --------------------  install utils -------------------- \033[0m\n"
 sudo dnf install -y man info curl wget tar gzip unzip zip git stow nano tree make gcc xclip ca-certificates gettext
-sudo dnf install -y fzf bat ripgrep
+sudo dnf install -y fzf bat ripgrep shellCheck
 
 
 printf "\033[35m -------------------- stow configuration files -------------------- \033[0m\n"

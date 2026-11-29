@@ -8,7 +8,7 @@ if ! command -v sdk >/dev/null 2>&1; then
 fi
 
 if [ "$EUID" -ne 0 ]; then
-    echo "run this script with sudo: \`sudo ./global_sdkman.sh\`!"
+    echo "run this script with sudo: sudo ./${0}" >&2
     exit 1
 fi
 
@@ -22,7 +22,7 @@ elif command -v dnf >/dev/null 2>&1; then
     dnf update
     dnf install unzip zip tar findutils curl sed bash
 else
-    echo "cannot find any known package manager!"
+    echo "cannot find any known package manager!" >&2
     exit 1
 fi
 curl -s "https://get.sdkman.io" | bash

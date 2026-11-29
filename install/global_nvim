@@ -13,7 +13,7 @@ if [[ "${1:-''}" = "--latest" ]]; then
 fi
 
 if [[ "$EUID" -ne 0 ]]; then
-    echo "run this script with sudo: ./${0##*/}" >&2
+    echo "run this script with sudo: ./${0}" >&2
     exit 1
 fi
 
