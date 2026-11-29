@@ -2,24 +2,24 @@
 
 set -euo pipefail
 
-echo "before"
-echo "$1" # dokończyć ten skrypt i updateowanie nvim'a i jego konfiguracje z kickstart.nvim
-echo "after" # doinstalować shellcheck.net jako bash-language-server czy jakoś jako code analizer do basha
-
-if [[ -z "$1" -a "$1" == "--latest" ]]; then
+if [[ "${1:-''}" = "--latest" ]]; then
     LATEST_VERSION="$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/neovim/neovim/releases/latest | awk -F'/' '{print $NF}')"
+	if [[ -z "${LATEST_VERSION}" ]]; then
+		echo "Error: cannot get latest nvim version from github.com/neovim" >&2
+		exit 1
+	fi
     echo "nvim latest: ${LATEST_VERSION}"
     exit 0
 fi
 
 if [[ "$EUID" -ne 0 ]]; then
-    echo "run this script with sudo: \`sudo ./global_nvim.sh\`!"
+    echo "run this script with sudo: ./${0##*/}" >&2
     exit 1
 fi
 
 if command -v nvim >/dev/null 2>&1; then
     echo "nvim is already installed ($(nvim --version | head -n 1))"
-    # todo: update
+	echo "For update (check if available) move old version from /opt/nvim to backup folder and run this script again"
     exit 0
 fi
 
@@ -46,12 +46,12 @@ if command -v apt >/dev/null 2>&1; then
     apt install -y make gcc ripgrep fd-find unzip git xclip curl
 elif command -v dnf >/dev/null 2>&1; then
     echo "installing required dependencies on fedora (dnf)"
-    echo "not yet implemented"
-    return 1
+    echo "not yet implemented" >&2
+    exit 1
     # dnf update
     # dnf install #todo for fedora
 else
-    echo "unknown package manager. Aborting"
+    echo "unknown package manager. Aborting" >&2
     return 1
 fi
 
