@@ -63,10 +63,11 @@ stow -v -t "$HOME" zsh
 
 printf "\033[35m -------------------- nvim -------------------- \033[0m\n"
 mkdir -p "$HOME/.config"
-[[ ! -L "$HOME/.config/nvim-kickstart" ]] && ln -s "$HOME/dotfiles/nvim/kickstart.nvim" "$HOME/.config/nvim-kickstart"
-[[ ! -L "$HOME/.config/nvim-astro" ]] && ln -s "$HOME/dotfiles/astrovim" "$HOME/.config/nvim-astro"
-[[ ! -L "$HOME/.config/nvim-lazy" ]] && ln -s "$HOME/dotfiles/lazyvim" "$HOME/.config/nvim-lazy"
-[[ ! -L "$HOME/.config/nvchad" ]] && ln -s "$HOME/dotfiles/nvchad" "$HOME/.config/nvchad"
+stow -v -t "$HOME/.config" nvim
+#[[ ! -L "$HOME/.config/nvim-kickstart" ]] && ln -s "$HOME/dotfiles/nvim/kickstart.nvim" "$HOME/.config/nvim-kickstart"
+#[[ ! -L "$HOME/.config/nvim-astro" ]] && ln -s "$HOME/dotfiles/nvim/astrovim" "$HOME/.config/nvim-astro"
+#[[ ! -L "$HOME/.config/nvim-lazy" ]] && ln -s "$HOME/dotfiles/nvim/lazyvim" "$HOME/.config/nvim-lazy"
+#[[ ! -L "$HOME/.config/nvim-nvchad" ]] && ln -s "$HOME/dotfiles/nvim/nvchad" "$HOME/.config/nvim-nvchad"
 
 printf "\033[35m -------------------- install zsh -------------------- \033[0m\n"
 if command -v zsh >/dev/null 2>&1; then

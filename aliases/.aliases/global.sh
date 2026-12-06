@@ -82,7 +82,7 @@ if command -v nvim >/dev/null 2>&1; then
         alias lv='NVIM_APPNAME=nvim-lazy nvim'
     fi
 
-    if [[ -e "$HOME/.config/nvchad" ]]; then
+    if [[ -e "$HOME/.config/nvim-nvchad" ]]; then
         alias nc='NVIM_APPNAME=nvchad nvim'
     fi
 fi
