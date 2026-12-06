@@ -70,26 +70,19 @@ fi
 
 # MUST BE HERE FOR GLOBAL NVIM TO WORK
 if command -v nvim >/dev/null 2>&1; then
-	configs=("nvim-kickstart" "nvim-astro" "nvim-lazy" "nvim-nvchad")
-	for config in "${configs[@]}"; do
-		if [[ -e "$HOME/.config/$config" ]]; then
-			alias nvim="NVIM_APPNAME=$config nvim"
-		fi
-	done
+	if [[ -e "$HOME/.config/nvim-kickstart" ]]; then
+		alias nvim='NVIM_APPNAME=nvim-kickstart nvim'
+	fi
+	
+    if [[ -e "$HOME/.config/nvim-astro" ]]; then
+        alias astro='NVIM_APPNAME=nvim-astro nvim'
+    fi
 
-#	if [[ -e "$HOME/.config/nvim-kickstart" ]]; then
-#		alias nvim='NVIM_APPNAME=nvim-kickstart nvim'
-#	fi
-#	
-#    if [[ -e "$HOME/.config/nvim-astro" ]]; then
-#        alias astro='NVIM_APPNAME=nvim-astro nvim'
-#    fi
-#
-#    if [[ -e "$HOME/.config/nvim-lazy" ]]; then
-#        alias lv='NVIM_APPNAME=nvim-lazy nvim'
-#    fi
-#
-#    if [[ -e "$HOME/.config/nvim-nvchad" ]]; then
-#        alias nc='NVIM_APPNAME=nvim-nvchad nvim'
-#    fi
+    if [[ -e "$HOME/.config/nvim-lazy" ]]; then
+        alias lazy='NVIM_APPNAME=nvim-lazy nvim'
+    fi
+
+    if [[ -e "$HOME/.config/nvim-nvchad" ]]; then
+        alias nvchad='NVIM_APPNAME=nvim-nvchad nvim'
+    fi
 fi
