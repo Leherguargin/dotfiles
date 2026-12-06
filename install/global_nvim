@@ -65,3 +65,4 @@ ln -sf /opt/nvim/bin/nvim /usr/local/bin
 rm -rf ${NVIM_PKG}
 
 printf "\033[35m Done, nvim installed globally in /opt/nvim. \033[0m\n"
+

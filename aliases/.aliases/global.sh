@@ -68,19 +68,21 @@ if [[ -f /etc/profile.d/pyenv.sh ]]; then
     }
 fi
 
-# MUST BE HERE FOR GLOBAL NVIM TO WORD
-# if command -v nvim >/dev/null 2>&1; then
-#     alias nvim='nvim'
+# MUST BE HERE FOR GLOBAL NVIM TO WORK
+if command -v nvim >/dev/null 2>&1; then
+	if [[ -e "$HOME/.config/nvim-kickstart" ]]; then
+		alias nvim='NVIM_APPNAME=nvim-kickstart nvim'
+	fi
+	
+    if [[ -e "$HOME/.config/nvim-astro" ]]; then
+        alias astro='NVIM_APPNAME=nvim-astro nvim'
+    fi
 
-#     if [[ -e ~/.config/nvim-astronvim ]]; then
-#         alias astro='NVIM_APPNAME=nvim-astro nvim'
-#     fi
+    if [[ -e "$HOME/.config/nvim-lazy" ]]; then
+        alias lv='NVIM_APPNAME=nvim-lazy nvim'
+    fi
 
-#     if [[ -e ~/.config/nvim-lazyvim ]]; then
-#         alias lv='NVIM_APPNAME=nvim-lazyvim nvim'
-#     fi
-
-#     if [[ -e ~/.config/nvim-nvchad ]]; then
-#         alias nc='NVIM_APPNAME=nvim-nvchad nvim'
-#     fi
-# fi
+    if [[ -e "$HOME/.config/nvchad" ]]; then
+        alias nc='NVIM_APPNAME=nvchad nvim'
+    fi
+fi

@@ -13,15 +13,15 @@ fi
 case "$ID" in
     fedora)
         echo "Detected Fedora"
-        SCRIPT_TO_RUN="$INSTALL_DIR/fedora.sh"
+        SCRIPT_TO_RUN="$INSTALL_DIR/fedora"
         ;;
     debian)
         echo "Detected Debian"
-        SCRIPT_TO_RUN="$INSTALL_DIR/debian.sh"
+        SCRIPT_TO_RUN="$INSTALL_DIR/debian"
         ;;
     ubuntu)
         echo "Detected Ubuntu"
-        SCRIPT_TO_RUN="$INSTALL_DIR/ubuntu.sh"
+        SCRIPT_TO_RUN="$INSTALL_DIR/ubuntu"
         ;;
     *)
         echo "Detected other distro: $ID"
