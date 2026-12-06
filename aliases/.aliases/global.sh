@@ -74,15 +74,15 @@ if command -v nvim >/dev/null 2>&1; then
 		alias nvim='NVIM_APPNAME=nvim-kickstart nvim'
 	fi
 	
-    if [[ -e "$HOME/.config/nvim-astro" ]]; then
-        alias astro='NVIM_APPNAME=nvim-astro nvim'
+    if [[ -e "$HOME/.config/astrovim" ]]; then
+        alias astro='NVIM_APPNAME=astrovim nvim'
     fi
 
-    if [[ -e "$HOME/.config/nvim-lazy" ]]; then
-        alias lv='NVIM_APPNAME=nvim-lazy nvim'
+    if [[ -e "$HOME/.config/lazyvim" ]]; then
+        alias lv='NVIM_APPNAME=lazyvim nvim'
     fi
 
-    if [[ -e "$HOME/.config/nvim-nvchad" ]]; then
+    if [[ -e "$HOME/.config/nvchad" ]]; then
         alias nc='NVIM_APPNAME=nvchad nvim'
     fi
 fi
