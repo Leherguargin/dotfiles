@@ -5,8 +5,10 @@ alias bat='batcat' # debian only?
 # alias clip='clipcopy'
 
 
-alias l='ls -lFh' # list only undotted files, size of files with prefix for humans, additional info after name for type of file
+alias l='ls -lFh' # list only undotted files, size of files with prefix for humans (K, M, G), additional info after name for type of file (/ katalog, * executable, @ link, | pipe), sorted by name
 alias ll='ls -AlFh' # same, but with dotted files without . and ..
+alias lt='ls -AlFht' # same, but sorted by modification date
+alias ltr='ls -AlFhtr' # same, but sorted in reversed order by date
 
 # omz aliases:
 # alias l='ls -lah' # list all files (. .. .*), size of files with prefix for humans
@@ -71,7 +73,7 @@ fi
 # MUST BE HERE FOR GLOBAL NVIM TO WORK
 if command -v nvim >/dev/null 2>&1; then
 	if [[ -e "$HOME/.config/nvim-kickstart" ]]; then
-		alias nvim='NVIM_APPNAME=nvim-kickstart nvim'
+		alias kick='NVIM_APPNAME=nvim-kickstart nvim'
 	fi
 	
     if [[ -e "$HOME/.config/nvim-astro" ]]; then
