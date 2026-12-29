@@ -34,6 +34,11 @@ backup_file() {
 
 cd "$(dirname "$0")/.." # change directory to dotfiles
 
+printf "\033[35m -------------------- aliases -------------------- \033[0m\n"
+backup_file "$HOME/.aliases"
+stow -v -t "$HOME" aliases
+
+
 printf "\033[35m -------------------- git -------------------- \033[0m\n"
 backup_file "$HOME/.gitconfig"
 stow -v -t "$HOME" git
@@ -57,10 +62,18 @@ printf "\033[35m -------------------- zsh -------------------- \033[0m\n"
 backup_file "$HOME/.zshrc"
 stow -v -t "$HOME" zsh
 
+printf "\033[35m -------------------- nvim -------------------- \033[0m\n"
+mkdir -p "$HOME/.config"
+stow -v -t "$HOME/.config" nvim
+#[[ ! -L "$HOME/.config/nvim-kickstart" ]] && ln -s "$HOME/dotfiles/nvim/kickstart.nvim" "$HOME/.config/nvim-kickstart"
+#[[ ! -L "$HOME/.config/nvim-astro" ]] && ln -s "$HOME/dotfiles/nvim/astrovim" "$HOME/.config/nvim-astro"
+#[[ ! -L "$HOME/.config/nvim-lazy" ]] && ln -s "$HOME/dotfiles/nvim/lazyvim" "$HOME/.config/nvim-lazy"
+#[[ ! -L "$HOME/.config/nvim-nvchad" ]] && ln -s "$HOME/dotfiles/nvim/nvchad" "$HOME/.config/nvim-nvchad"
+
 
 printf "\033[35m -------------------- install zsh -------------------- \033[0m\n"
 if command -v zsh >/dev/null 2>&1; then
-	echo "zsh is installed"
+    echo "zsh is installed"
 else
     echo "installing zsh"
     sudo dnf install -y zsh
@@ -86,20 +99,6 @@ else
 
     git clone "https://github.com/Aloxaf/fzf-tab" "$HOME/.oh-my-zsh/custom/plugins/fzf-tab"
 fi
-
-
-# printf "\033[35m -------------------- install oh-my-zsh -------------------- \033[0m\n"
-# if [[ -d ~/.oh-my-zsh ]]; then
-#     echo ".oh-my-zsh exists"
-#     if [[ ! -e "${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/fzf-tab" ]]; then
-#         git clone https://github.com/Aloxaf/fzf-tab ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/fzf-tab
-#     fi
-# else
-#     echo "installing oh-my-zsh"
-# 	sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-#     backup_file "$HOME/.oh-my-zsh/custom/themes/darkblood-venv.zsh-theme
-#     stow -v -t "$HOME/.oh-my-zsh/custom/themes oh-my-zsh
-# fi
 
 
 printf "\033[35m -------------------- autoremove -------------------- \033[0m\n"
