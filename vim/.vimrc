@@ -1,9 +1,8 @@
+" set backup "store <filename>~ file as backup when starting editing file (disabled)
 set history=500 "set how many lines of history vim has to remember
-
 " Enable filetype plugins
 " filetype plugin on
 " filetype indent on
-
 set autoread " auto read file when is changed from the outside
 au FocusGained,BufEnter * silent! checktime
 

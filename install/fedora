@@ -69,16 +69,37 @@ fi
 
 printf "\033[35m -------------------- install oh-my-zsh -------------------- \033[0m\n"
 if [[ -d ~/.oh-my-zsh ]]; then
-    echo ".oh-my-zsh exists"
-    if [[ ! -e "${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/fzf-tab" ]]; then
-        git clone https://github.com/Aloxaf/fzf-tab ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/fzf-tab
+    echo ".oh-my-zsh exists, stow'ing custom plugins nad themes"
+
+    backup_file "$HOME/.oh-my-zsh/custom/themes/darkblood-venv.zsh-theme"
+    stow -v -t "$HOME/.oh-my-zsh/custom/themes" oh-my-zsh
+
+    if [[ ! -d "$HOME/.oh-my-zsh/custom/plugins/fzf-tab" ]]; then
+        git clone "https://github.com/Aloxaf/fzf-tab" "$HOME/.oh-my-zsh/custom/plugins/fzf-tab"
     fi
 else
     echo "installing oh-my-zsh"
-	sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-    backup_file "$HOME/.oh-my-zsh/custom/themes/darkblood-venv.zsh-theme
-    stow -v -t "$HOME/.oh-my-zsh/custom/themes oh-my-zsh
+    sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+
+    backup_file "$HOME/.oh-my-zsh/custom/themes/darkblood-venv.zsh-theme"
+    stow -v -t "$HOME/.oh-my-zsh/custom/themes" oh-my-zsh
+
+    git clone "https://github.com/Aloxaf/fzf-tab" "$HOME/.oh-my-zsh/custom/plugins/fzf-tab"
 fi
+
+
+# printf "\033[35m -------------------- install oh-my-zsh -------------------- \033[0m\n"
+# if [[ -d ~/.oh-my-zsh ]]; then
+#     echo ".oh-my-zsh exists"
+#     if [[ ! -e "${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/fzf-tab" ]]; then
+#         git clone https://github.com/Aloxaf/fzf-tab ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/fzf-tab
+#     fi
+# else
+#     echo "installing oh-my-zsh"
+# 	sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+#     backup_file "$HOME/.oh-my-zsh/custom/themes/darkblood-venv.zsh-theme
+#     stow -v -t "$HOME/.oh-my-zsh/custom/themes oh-my-zsh
+# fi
 
 
 printf "\033[35m -------------------- autoremove -------------------- \033[0m\n"
@@ -86,3 +107,4 @@ sudo dnf autoremove -y
 
 echo "run sudo \`./install/global_sdkman.sh\` for global sdkman installation"
 echo "run sudo \`./install/global_pyenv.sh\` for global pyenv installation"
+
