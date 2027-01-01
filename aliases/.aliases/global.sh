@@ -17,6 +17,7 @@ alias ltr='ls -AlFhtr' # same, but sorted in reversed order by date
 # alias ls='ls --color=tty' # colored output of ls
 # alias lsa='ls -lah' # same as 'l'
 
+# TODO all grep should have color and exclude, or use ripgrep?
 alias egrep='grep -E' # extended regular expressions (+?| work without backslash)
 alias fgrep='grep -F' # fixed strings (no regex, exact string matching)
 alias grep='grep --color=auto --exclude-dir={.bzr,CVS,.git,.hg,.svn,.idea,.tox,.venv,venv}' # colored grep with excluded dirs
@@ -28,9 +29,11 @@ alias unlock='loginctl unlock-session 1' # for bugged KDE plasma
 
 if command -v apt >/dev/null 2>&1; then
     alias update='sudo apt update && sudo apt full-upgrade -y'
-    alias fd='fdfind'
+    alias fd='fdfind' #TODO co z używaniem find ??
 elif command -v dnf >/dev/null 2>&1; then
     alias update='sudo dnf update'
+elif command -v pacman >/dev/null 2>&1; then
+    alias update='sudo pacman -Syu'
 else
     echo "cannot find any known package manager!"
     exit 1
