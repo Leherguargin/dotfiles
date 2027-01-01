@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+set +u
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+if command -v sdk >/dev/null 2>&1; then
+    echo "updating sdkman"
+    sdk selfupdate force
+    sdk update
+else
+    echo "installing sdkman"
+    curl -s "https://get.sdkman.io" | bash
+    source "$HOME/.sdkman/bin/sdkman-init.sh"
+fi
+set -u
