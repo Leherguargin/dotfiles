@@ -1,9 +1,8 @@
 alias tree='tree -l'
 alias c='clear'
-alias bat='batcat' # debian only?
-
-# alias clip='clipcopy'
-
+if command -v batcat >/dev/null 2>&1; then
+    alias bat='batcat'
+fi
 
 alias l='ls -lFh' # list only undotted files, size of files with prefix for humans (K, M, G), additional info after name for type of file (/ katalog, * executable, @ link, | pipe), sorted by name
 alias ll='ls -AlFh' # same, but with dotted files without . and ..
@@ -17,19 +16,28 @@ alias ltr='ls -AlFhtr' # same, but sorted in reversed order by date
 # alias ls='ls --color=tty' # colored output of ls
 # alias lsa='ls -lah' # same as 'l'
 
-# TODO all grep should have color and exclude, or use ripgrep?
-alias egrep='grep -E' # extended regular expressions (+?| work without backslash)
-alias fgrep='grep -F' # fixed strings (no regex, exact string matching)
-alias grep='grep --color=auto --exclude-dir={.bzr,CVS,.git,.hg,.svn,.idea,.tox,.venv,venv}' # colored grep with excluded dirs
+GREP_FLAGS='--color=auto --exclude-dir={.bzr,CVS,.git,.hg,.svn,.idea,.tox,.venv,venv}'
+alias grep="grep $GREP_FLAGS"
+alias egrep="grep -E $GREP_FLAGS" # extended regular expressions (+?| work without backslash)
+alias fgrep="grep -F $GREP_FLAGS" # fixed strings (no regex, exact string matching)
+
+if command -v fdfind >/dev/null 2>&1; then
+    alias fd='fdfind'
+fi
+
+if command -v eza &> /dev/null; then
+    alias ls='eza --icons --group-directories-first' # icons, dirs first
+    alias ll='eza -lh --icons --git --header --group-directories-first' # size, modbits, git, column headers
+    alias la='eza -lah --icons --git --header --group-directories-first' # with hidden files
+    alias tree='eza --tree --icons --git-ignore' # tree view
+fi
 
 alias gui='sudo systemctl isolate graphical.target' # for set to boot gui as default: 'sudo systemctl set-default graphical.target'
 alias cli='sudo systemctl isolate multi-user.target'
 alias unlock='loginctl unlock-session 1' # for bugged KDE plasma
 
-
 if command -v apt >/dev/null 2>&1; then
     alias update='sudo apt update && sudo apt full-upgrade -y'
-    alias fd='fdfind' #TODO co z używaniem find ??
 elif command -v dnf >/dev/null 2>&1; then
     alias update='sudo dnf update'
 elif command -v pacman >/dev/null 2>&1; then
@@ -41,7 +49,7 @@ fi
 
 # MUST BE HERE FOR GLOBAL SDKMAN TO WORK
 if [[ -f /etc/profile.d/sdkman.sh ]]; then
-	source /etc/profile.d/sdkman.sh
+    source /etc/profile.d/sdkman.sh
 else
     if [[ -e "$HOME/.sdkman" ]]; then
         export SDKMAN_DIR="$HOME/.sdkman"
@@ -75,10 +83,10 @@ fi
 
 # MUST BE HERE FOR GLOBAL NVIM TO WORK
 if command -v nvim >/dev/null 2>&1; then
-	if [[ -e "$HOME/.config/nvim-kickstart" ]]; then
-		alias kick='NVIM_APPNAME=nvim-kickstart nvim'
-	fi
-	
+    if [[ -e "$HOME/.config/nvim-kickstart" ]]; then
+        alias kick='NVIM_APPNAME=nvim-kickstart nvim'
+    fi
+
     if [[ -e "$HOME/.config/nvim-astro" ]]; then
         alias astro='NVIM_APPNAME=nvim-astro nvim'
     fi

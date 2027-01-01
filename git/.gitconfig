@@ -4,7 +4,7 @@
 [init]
 	defaultBranch = main
 [core]
-	editor = vim
+	editor = nvim
 [alias]
     l = log --pretty=oneline --abbrev-commit --abbrev=4 -25
     g = log --pretty=oneline --abbrev-commit --abbrev=4 -25 -graph

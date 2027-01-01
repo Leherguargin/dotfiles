@@ -1,20 +1,13 @@
-
 #!/bin/bash
 
 set -euo pipefail # stop script when error occured, no undeclared variables, propagate errors in pipes
 
-echo "arch script"
-return 1
-
 printf "\033[35m -------------------- update, upgrade -------------------- \033[0m\n"
-sudo apt update
-sudo apt full-upgrade -y
-
+sudo pacman -Syu
 
 printf "\033[35m -------------------- install utils -------------------- \033[0m\n"
-sudo apt install -y man info curl wget tar gzip unzip zip git stow nano tree xclip gettext-base ca-certificates
-sudo apt install -y fzf bat ripgrep shellcheck
-
+sudo pacman -Syu --needed man-db man-pages texinfo curl wget tar gzip unzip zip git stow nano tree xclip gettext ca-certificates
+sudo pacman -Syu --needed fzf bat ripgrep shellcheck
 
 printf "\033[35m -------------------- stow configuration files -------------------- \033[0m\n"
 backup_file() {
@@ -47,12 +40,12 @@ backup_file "$HOME/.gitconfig"
 stow -v -t "$HOME" git
 
 printf "\033[35m -------------------- tmux -------------------- \033[0m\n"
-sudo apt install -y tmux
+sudo pacman -S tmux
 backup_file "$HOME/.tmux.conf"
 stow -v -t "$HOME" tmux
 
 printf "\033[35m -------------------- vim -------------------- \033[0m\n"
-sudo apt install -y vim
+sudo pacman -S vim
 backup_file "$HOME/.vimrc"
 stow -v -t "$HOME" vim
 
@@ -78,7 +71,7 @@ if command -v zsh >/dev/null 2>&1; then
     echo "zsh is installed"
 else
     echo "installing zsh"
-    sudo apt install -y zsh
+    sudo pacman -S zsh
 fi
 
 
@@ -126,7 +119,7 @@ fi
 # 	pyenv update
 # else
 # 	echo "installing pyenv, tools and python $python_version"
-# 	sudo apt install -y make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
+# 	sudo pacman -S make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
 # 	curl https://pyenv.run | bash
 # 	pyenv install $python_version
 # 	pyenv global $python_version
@@ -134,7 +127,7 @@ fi
 	
 
 printf "\033[35m -------------------- autoremove -------------------- \033[0m\n"
-sudo apt autoremove -y
+sudo pacman -Rns $(pacman -Qdtq)
 
 echo "run sudo \`./install/global_sdkman.sh\` for global sdkman installation"
 echo "run sudo \`./install/global_pyenv.sh\` for global pyenv installation"
