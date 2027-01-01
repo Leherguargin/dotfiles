@@ -23,6 +23,10 @@ case "$ID" in
         echo "Detected Ubuntu"
         SCRIPT_TO_RUN="$INSTALL_DIR/ubuntu"
         ;;
+    arch)
+	echo "Detected Arch"
+        SCRIPT_TO_RUN="$INSTALL_DIR/arch"
+	;;
     *)
         echo "Detected other distro: $ID"
         echo "Unknow or unsupported distro!"
