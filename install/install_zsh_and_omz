@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+
+set -euo pipefail # stop script when error occured, no undeclared variables, propagate errors in pipese
+
+cd "$(dirname "${BASH_SOURCE[0]}")"/..
+pwd
+
+printf "\033[35m -------------------- install zsh -------------------- \033[0m\n"
+if command -v zsh >/dev/null 2>&1; then
+    echo "zsh is installed"
+else
+    echo "installing zsh"
+    sudo pacman -S zsh
+fi
+if [[ ! -d "$HOME/.oh-my-zsh" ]]; then
+    echo "Installing oh-my-zsh..."
+    RUNZSH=no CHSH=no KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+else
+    echo ".oh-my-zsh already exists"
+fi
+
+MY_THEME="$HOME/.oh-my-zsh/custom/themes/darkblood-venv.zsh-theme"
+if [[ ! -e "$MY_THEME" ]]; then
+    echo "Stowing custom theme..."
+    stow -v -t "$HOME/.oh-my-zsh/custom/themes" oh-my-zsh
+fi
+
+if [[ ! -d "$HOME/.oh-my-zsh/custom/plugins/fzf-tab" ]]; then
+    echo "Cloning fzf-tab plugin..."
+    git clone "https://github.com/Aloxaf/fzf-tab" "$HOME/.oh-my-zsh/custom/plugins/fzf-tab"
+fi
+

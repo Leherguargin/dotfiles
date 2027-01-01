@@ -30,6 +30,7 @@ backup_file() {
 }
 
 cd "$(dirname "$0")/.." # change directory to dotfiles
+pwd
 
 printf "\033[35m -------------------- aliases -------------------- \033[0m\n"
 backup_file "$HOME/.aliases"
@@ -66,35 +67,10 @@ stow -v -t "$HOME/.config" nvim
 #[[ ! -L "$HOME/.config/nvim-lazy" ]] && ln -s "$HOME/dotfiles/nvim/lazyvim" "$HOME/.config/nvim-lazy"
 #[[ ! -L "$HOME/.config/nvim-nvchad" ]] && ln -s "$HOME/dotfiles/nvim/nvchad" "$HOME/.config/nvim-nvchad"
 
-printf "\033[35m -------------------- install zsh -------------------- \033[0m\n"
-if command -v zsh >/dev/null 2>&1; then
-    echo "zsh is installed"
-else
-    echo "installing zsh"
-    sudo pacman -S zsh
-fi
 
 
-printf "\033[35m -------------------- install oh-my-zsh -------------------- \033[0m\n"
-if [[ -d ~/.oh-my-zsh ]]; then
-    echo ".oh-my-zsh exists, stow'ing custom plugins nad themes"
-
-    backup_file "$HOME/.oh-my-zsh/custom/themes/darkblood-venv.zsh-theme"
-    stow -v -t "$HOME/.oh-my-zsh/custom/themes" oh-my-zsh
-
-    if [[ ! -d "$HOME/.oh-my-zsh/custom/plugins/fzf-tab" ]]; then
-        git clone "https://github.com/Aloxaf/fzf-tab" "$HOME/.oh-my-zsh/custom/plugins/fzf-tab"
-    fi
-else
-    echo "installing oh-my-zsh"
-    sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-
-    backup_file "$HOME/.oh-my-zsh/custom/themes/darkblood-venv.zsh-theme"
-    stow -v -t "$HOME/.oh-my-zsh/custom/themes" oh-my-zsh
-
-    git clone "https://github.com/Aloxaf/fzf-tab" "$HOME/.oh-my-zsh/custom/plugins/fzf-tab"
-fi
-
+printf "\033[35m -------------------- install zsh and oh-my-zsh -------------------- \033[0m\n"
+./install_zsh_and_omz.bash
 
 # printf "\033[35m -------------------- install sdkman locally -------------------- \033[0m\n"
 # set +u
